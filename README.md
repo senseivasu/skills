@@ -8,6 +8,13 @@ A collection of modular, reusable skills for [Google Antigravity](https://antigr
 skills/
 ├── batch-update-conclusion/
 │   └── SKILL.md
+├── error-catcher/
+│   ├── SKILL.md
+│   └── references/
+│       ├── mobile-flutter-native.md
+│       ├── node-typescript.md
+│       ├── python.md
+│       └── web-react-capacitor.md
 ├── Test-Ninja/
 │   ├── SKILL.md
 │   └── references/
@@ -51,6 +58,20 @@ A modular, stack-adaptive, multi-layer testing protocol that adapts to any codeb
   - Loads only the matching reference modules (`static-and-unit.md`, `playwright-e2e.md`, `api-and-cli.md`, `mobile-native.md`) and persists configuration in `.test-ninja.json`.
 - **Phase B (Subsequent Runs — Custom Run & Expand):**
   - Reads `.test-ninja.json` and lets the user run specific suites, specs/tags, or all suites, or install new tests as the codebase evolves.
+
+---
+
+### 3. `error-catcher`
+**Path:** [`error-catcher/SKILL.md`](./error-catcher/SKILL.md)
+
+A modular, stack-adaptive runtime error logging protocol that automatically captures, persists, and surfaces errors with release and device context in any language or framework.
+
+**Capabilities:**
+- **Stack Detection & Modular Adapters:** Detects the target project's stack and loads the matching adapter from `references/` (`web-react-capacitor.md`, `node-typescript.md`, `python.md`, `mobile-flutter-native.md`).
+- **Release Tracking:** Correlates errors with exact deployments (`v<version>+<git_short_sha>`, build time, and environment) and prevents merging duplicates across different releases.
+- **Device & Host Diagnostics:** Attaches lightweight, zero-secret environment info (OS, browser/runtime, screen/viewport, locale, timezone, online status, and native build).
+- **Comprehensive Capture & Bounded Storage:** Captures uncaught crashes, unhandled rejections, resource/chunk load failures, error-level logs, and silent subsystem failures into bounded local storage (100-entry rolling cap, consecutive duplicate grouping, token/query redaction).
+- **Viewer & Export:** Surfaces logs in Settings/Admin/CLI with release filtering, expandable stack traces, single/all copy, `.txt`/`.json` export, and clear actions.
 
 ---
 
