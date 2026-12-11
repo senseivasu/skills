@@ -42,11 +42,12 @@ skills/
 An interactive release and batch-update finalization workflow (automatically triggered by the code phrase **`"wrap it up"`**, or when asking to finalize a release/version bump).
 
 **Capabilities:**
-- **Task Selection:** Prompts via multi-select checklist so you only run the steps you need.
+- **Task Selection & Parallel Execution:** Prompts via multi-select checklist and runs independent steps concurrently using subagents (e.g., Version Bump + Changelogs alongside Graphify Update, and Device Install alongside Firebase Deploy).
 - **Pre-Release Checks & Build:** Auto-detects `pnpm`, `yarn`, or `npm` from lockfiles and runs `lint`, `test`, and `build` scripts before releasing.
 - **Version Bump:** Updates `"version"` in `package.json` and increments `versionCode` + updates `versionName` in `android/app/build.gradle`.
 - **Changelogs & Documentation:** Updates `CHANGELOG.md` (Keep a Changelog format) and prompts for any in-app changelog or documentation updates.
 - **Capacitor Sync:** Ensures a fresh web build and runs `npx cap sync android` when Capacitor is configured.
+- **Install on Connected External Devices:** Checks `adb devices -l` (auto-targets 1 device or lets you pick when multiple are connected), builds the Debug APK (`assembleDebug`), installs via `adb install -r`, and auto-launches the app.
 - **Graphify Update:** Incrementally updates `graphify-out/` via `graphify update .` when present in the workspace.
 - **Git Release:** Checks `git status`, verifies the target tag doesn't already exist, commits (`chore: release vX.Y.Z`), tags (`vX.Y.Z`), and pushes the active branch and tag to `origin`.
 - **Firebase Deployment:** Ensures fresh build assets and runs your specified `firebase deploy` command.

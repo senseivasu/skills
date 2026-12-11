@@ -15,10 +15,12 @@ Follow these steps precisely to conclude a batch update process across the user'
    - `Version Bump`
    - `Changelogs & Documentation`
    - `Capacitor Sync`
+   - `Install on Connected External Devices`
    - `Graphify Diagrams Update`
    - `Version Control (Git Commit, Tag, Push)`
    - `Firebase Deployment`
 3. Wait for the user's selection and ONLY execute the steps corresponding to their chosen options below.
+4. **Parallel Subagent Execution**: To speed up execution, run independent steps concurrently using subagents (e.g., **Version Bump + Changelogs** in one subagent and **Graphify Diagrams Update** in another; similarly, **Install on Connected External Devices** and **Firebase Deployment** can run in parallel once the fresh build and Capacitor sync are complete).
 
 ## Step 2: Pre-Release Checks & Build (If Selected)
 1. Detect the project's package manager from lockfiles (`pnpm-lock.yaml` -> `pnpm`, `yarn.lock` -> `yarn`, otherwise `npm`).
@@ -45,15 +47,27 @@ Follow these steps precisely to conclude a batch update process across the user'
 ## Step 5: Capacitor Sync (If Selected)
 1. Check if `capacitor.config.json` or `capacitor.config.ts` exists in the workspace. If not, skip this step and note that Capacitor is not configured.
 2. Ensure a fresh production web build has been generated (run the `build` script if Step 2 was not selected).
-3. Run `npx cap sync android` (or the relevant Capacitor platform) and verify it succeeds.
+3. Run `npx cap sync android` (`npx.cmd` on Windows PowerShell) and verify it succeeds.
 
-## Step 6: Graphify Diagrams Update (If Selected)
+## Step 6: Install on Connected External Devices (If Selected)
+1. Check that `android/` exists in the workspace; ensure a fresh web build and `npx cap sync android` have completed first.
+2. Check connected ADB devices via `adb devices -l` (filter for online `device` state, ignoring `offline`/`unauthorized`):
+   - If **0** online devices are found, report that no ADB devices are connected and skip without failing other steps.
+   - If **1** online device is found, target it automatically.
+   - If **multiple** online devices are found, call `ask_question` (`is_multi_select: true`) listing each device's model/serial so the user can choose which device(s) to install on.
+3. Build the Debug APK from `android/` (`./gradlew assembleDebug` on macOS/Linux, `.\gradlew.bat assembleDebug` on Windows).
+4. For each selected device `<serial>`:
+   - Install the APK: `adb -s <serial> install -r android/app/build/outputs/apk/debug/app-debug.apk`
+   - Read `applicationId` from `android/app/build.gradle` (or `appId` from `capacitor.config.json`) and auto-launch the app:
+     `adb -s <serial> shell monkey -p <applicationId> -c android.intent.category.LAUNCHER 1`
+
+## Step 7: Graphify Diagrams Update (If Selected)
 1. Check if `graphify-out/` exists in the current workspace. If not, skip this step and note that no Graphify knowledge graph was found.
 2. Run `graphify update .` using the configured tool path or Python module to incrementally update the graph knowledge base with recent code changes.
 3. If `graphify update .` is missing or fails, use the instructions in the `graphify` skill to perform an AST extraction and cluster update.
 4. Ensure the newly updated `graphify-out/` diagrams and files are saved so they can be included in the version control commit.
 
-## Step 7: Version Control (Git) (If Selected)
+## Step 8: Version Control (Git) (If Selected)
 1. Ensure all modified files (changelogs, documentation, package/Android build files, graphify diagrams) are saved.
 2. Run `git status` and review untracked or scratch files so unintended files are not committed.
 3. Check that the tag `vX.Y.Z` does not already exist (`git tag -l "vX.Y.Z"`). If it already exists, stop and ask the user how to proceed.
@@ -67,11 +81,11 @@ Follow these steps precisely to conclude a batch update process across the user'
    `git push origin <current-branch>`
    `git push origin vX.Y.Z`
 
-## Step 8: Firebase Deployment (If Selected)
+## Step 9: Firebase Deployment (If Selected)
 1. If deploying Hosting and a fresh `build` was not already run in Step 2 or Step 5, run the project's `build` script first so stale assets are not deployed.
 2. **Ask the user**: "What `firebase deploy` command should be run for this project? (e.g., `firebase deploy --only hosting`, or reply 'skip' to skip Firebase deployment)"
 3. If the user provides a command, execute it and ensure it completes successfully.
 
-## Step 9: Finalization
+## Step 10: Finalization
 1. Inform the user that the batch update is complete.
 2. Provide a quick summary of the tasks that were successfully completed.
