@@ -15,6 +15,13 @@ skills/
 │       ├── node-typescript.md
 │       ├── python.md
 │       └── web-react-capacitor.md
+├── icon-picker/
+│   ├── SKILL.md
+│   ├── README.md
+│   └── scripts/
+│       ├── apply_selections.mjs
+│       ├── build_demo.mjs
+│       └── inventory_and_fetch.mjs
 ├── Test-Ninja/
 │   ├── SKILL.md
 │   └── references/
@@ -72,6 +79,20 @@ A modular, stack-adaptive runtime error logging protocol that automatically capt
 - **Device & Host Diagnostics:** Attaches lightweight, zero-secret environment info (OS, browser/runtime, screen/viewport, locale, timezone, online status, and native build).
 - **Comprehensive Capture & Bounded Storage:** Captures uncaught crashes, unhandled rejections, resource/chunk load failures, error-level logs, and silent subsystem failures into bounded local storage (100-entry rolling cap, consecutive duplicate grouping, token/query redaction).
 - **Viewer & Export:** Surfaces logs in Settings/Admin/CLI with release filtering, expandable stack traces, single/all copy, `.txt`/`.json` export, and clear actions.
+
+---
+
+### 4. `icon-picker`
+**Path:** [`icon-picker/SKILL.md`](./icon-picker/SKILL.md)
+
+An end-to-end IconMCP (`https://iconmcp.com/mcp`) workflow for auditing existing app icons with UI location context, comparing pragmatic replacements side by side, and applying surgical or full-app updates in React.
+
+**Capabilities:**
+- **Scoped or Full-App Audits:** Target a single icon (`--icon`), a specific page/card/component (`--scope`), or the entire codebase—scanning multi-line icon imports, custom icon modules, and inline `<svg>` UI icons.
+- **UI Page & Position Context:** Extracts each icon's page/section, nearby button/tab/aria-label, and line number so you always know where it lives in the UI.
+- **Pragmatic Rate-Limited Search:** Prioritizes base kebab-case names, filters novelty hits, and throttles/caches requests to respect IconMCP's 60 req/min limit.
+- **Interactive Comparison Demo:** Generates a standalone HTML selector (`icon-demo.html`) with **Filter by Page**, `16px / 20px / 24px` size preview, **Suggested** tags (without pre-selection), `localStorage` persistence, live **+ More choices** search, and JSON Copy/Download/Import.
+- **Surgical React Implementation:** Generates or merges `IconMcp.jsx` (`16x16` viewBox with `strokeWidth` scaling) and updates either all imports or only the scoped file(s), followed by ESLint and build verification.
 
 ---
 
